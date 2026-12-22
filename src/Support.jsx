@@ -1,9 +1,16 @@
+import { useEffect } from "react";
 import Footer from "./Footer.jsx";
 import { useLanguage } from "./i18n.jsx";
 
 export default function Support() {
   const { locale } = useLanguage();
   const isFr = locale === "fr";
+
+  // Page is client-rendered, so the browser can't scroll to #hash on load.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   return (
     <>
@@ -49,7 +56,7 @@ function ContentFr() {
         pourrons vous aider a retrouver votre progression.
       </p>
 
-      <h3>Comment supprimer mes donnees ?</h3>
+      <h3 id="delete-data">Comment supprimer mes donnees ?</h3>
       <p>
         Ouvrez l'application, allez dans <strong>Profil</strong>, puis appuyez sur{" "}
         <strong>Supprimer mes donnees</strong>. Vos donnees seront effacees de votre appareil
@@ -110,7 +117,7 @@ function ContentEn() {
         your progress.
       </p>
 
-      <h3>How do I delete my data?</h3>
+      <h3 id="delete-data">How do I delete my data?</h3>
       <p>
         Open the app, go to <strong>Profile</strong>, then tap{" "}
         <strong>Delete my data</strong>. Your data will be erased from your device and our

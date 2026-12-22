@@ -66,7 +66,7 @@ a{color:var(--brass);text-decoration:none}a:hover{color:#e8d4b0}
 
 /* hero — full-bleed background image */
 header.hero-bg{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
-  background:url('/bg/1.png') center top/cover no-repeat,var(--ink);
+  background:url('/bg/1.webp') center top/cover no-repeat,var(--ink);
   margin-bottom:0}
 .hero-overlay{position:absolute;inset:0;pointer-events:none;
   background:

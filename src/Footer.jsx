@@ -15,7 +15,8 @@ export default function Footer() {
         <a href="/support">Support</a>
         <a href="https://www.instagram.com/samarastoriesapp/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://www.tiktok.com/@samarastoriesapp" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a href="/privacy">{isFr ? "Confidentialité" : "Privacy & Terms"}</a>
+        <a href="/privacy">{isFr ? "Confidentialité" : "Privacy"}</a>
+        <a href="/terms">{isFr ? "CGU" : "Terms"}</a>
       </div>
     </footer>
   );

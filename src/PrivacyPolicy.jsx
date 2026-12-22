@@ -1,5 +1,6 @@
 import Footer from "./Footer.jsx";
 import { useLanguage } from "./i18n.jsx";
+import { formatUpdated } from "./lastUpdated.js";
 
 export default function PrivacyPolicy() {
   const { locale } = useLanguage();
@@ -16,7 +17,8 @@ export default function PrivacyPolicy() {
         <article className="legal-article">
           <h1>{isFr ? "Politique de confidentialite" : "Privacy Policy"}</h1>
           <p className="legal-updated">
-            {isFr ? "Derniere mise a jour : 13 novembre 2026" : "Last updated: November 13, 2026"}
+            {isFr ? "Derniere mise a jour : " : "Last updated: "}
+            {formatUpdated(__PRIVACY_UPDATED__, isFr)}
           </p>
 
           {isFr ? <ContentFr /> : <ContentEn />}

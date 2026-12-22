@@ -46,11 +46,94 @@
     }
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Amiri:wght@400;700&family=Noto+Serif+SC:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Critical CSS: dark bg from first paint + delayed Yaraa loader (never seen on fast loads) -->
+    <style>
+      html, body { margin: 0; background: #0C1018; }
+      /* Opaque cover from the first frame: the page is never visible until every entry asset is loaded */
+      .boot { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: clamp(18px, 4vh, 30px); background: #0C1018; transition: opacity .6s ease; }
+      .boot.done { opacity: 0; pointer-events: none; }
+      /* Yaraa only fades in after 0.7s, so fast loads never see it */
+      .boot-fly { width: min(40vw, 180px, 45vh); aspect-ratio: 4 / 3; opacity: 0; animation: boot-in .6s ease .7s forwards; }
+      .boot-fly img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      @keyframes boot-in { to { opacity: 1; } }
+      /* Calm message under Yaraa: two lines crossfading slowly, like a breath */
+      .boot-msg { position: relative; width: min(84vw, 360px); height: 2.6em; opacity: 0; animation: boot-in 1.4s ease 1.2s forwards;
+        font: italic 300 clamp(13px, 3.6vw, 15px) / 1.5 "IBM Plex Sans", -apple-system, "Segoe UI", Georgia, serif;
+        letter-spacing: .06em; text-align: center; color: rgba(242, 235, 224, .62); }
+      .boot-msg span { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; opacity: 0;
+        animation: boot-breathe 9s ease-in-out infinite; }
+      .boot-msg span:nth-child(2) { animation-delay: 4.5s; }
+      @keyframes boot-breathe {
+        0% { opacity: 0; transform: translateY(5px); }
+        18%, 44% { opacity: 1; transform: translateY(0); }
+        62%, 100% { opacity: 0; transform: translateY(-4px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-msg span { animation: none; }
+        .boot-msg span:first-child { opacity: 1; }
+      }
+      /* Crawler content: kept in the DOM, never painted */
+      .seo-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    </style>
+    <noscript><style>.boot { display: none; }</style></noscript>
+    <link rel="preload" as="image" href="/loader-yaraa-poster.webp" type="image/webp" />
+    <script>
+      // Start downloading the entry-page assets right now (in parallel with the JS bundle).
+      // main.jsx waits on window.__boot before revealing the page.
+      (function () {
+        var load = function (url) {
+          return new Promise(function (res) { var i = new Image(); i.onload = i.onerror = function () { res(); }; i.src = url; });
+        };
+        var urls = ["/logo.png"];
+        if (location.pathname === "/") urls.push("/bg/1.webp");
+        var cssRes;
+        window.__boot = {
+          assets: Promise.all(urls.map(load)),
+          fontsCss: new Promise(function (r) { cssRes = r; }),
+        };
+        window.__bootFontsCss = cssRes;
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-blocking fonts: swap in when ready instead of blocking first paint -->
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Amiri:wght@400;700&family=Noto+Serif+SC:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all';__bootFontsCss()" onerror="__bootFontsCss()" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" /></noscript>
   </head>
   <body>
+    <!-- Loader: lives outside #root; main.jsx fades it out once everything is loaded -->
+    <div id="boot" class="boot" role="status" aria-label="Chargement"><div class="boot-fly"><img id="boot-img" src="/loader-yaraa-poster.webp" alt="" width="360" height="270" /></div>
+      <div class="boot-msg" id="boot-msg"><span>Patiente un petit instant…</span><span>La luciole prépare ton histoire</span></div></div>
+    <script>
+      // Message in the visitor's language (same storage key as the site: samara-lang), default fr.
+      (function () {
+        var T = {
+          fr: ["Patiente un petit instant…", "La luciole prépare ton histoire"],
+          en: ["Just a moment…", "The firefly is preparing your story"],
+          ar: ["لحظة من فضلك…", "اليراعة تحضّر حكايتك"],
+        };
+        var lang = "fr";
+        try { lang = localStorage.getItem("samara-lang") || "fr"; } catch (e) {}
+        var t = T[lang] || T.fr, box = document.getElementById("boot-msg");
+        if (!box) return;
+        if (lang === "ar") box.setAttribute("dir", "rtl");
+        var spans = box.children;
+        spans[0].textContent = t[0];
+        spans[1].textContent = t[1];
+      })();
+      // Poster (11 KB) shows instantly; swap to the animated WebP once fully downloaded.
+      (function () {
+        var el = document.getElementById("boot-img");
+        if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var im = new Image();
+        im.onload = function () { if (el.isConnected) el.src = im.src; };
+        im.src = "/loader-yaraa.webp";
+      })();
+    </script>
     <div id="root">
       <!-- Contenu statique pour les crawlers — remplacé par React au mount -->
+      <div class="seo-static">
       <header>
         <h1>Apprendre l'arabe en lisant des histoires et des contes</h1>
         <p>Samara est une application disponible sur iOS pour lire en arabe, découvrir le vocabulaire mot par mot, et mémoriser grâce à des flashcards intelligentes. Enrichis ton vocabulaire en arabe au fil des histoires.</p>
@@ -70,6 +153,7 @@
           <p>Mémorise du vocabulaire en arabe grâce à un système de révision intelligent. Cinq bonnes réponses en cinq jours, le mot est à toi.</p>
         </section>
       </main>
+      </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
