@@ -21,22 +21,17 @@ const TALLY_URL = `https://tally.so/r/${import.meta.env.VITE_TALLY_FORM_ID || "E
 const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6798348257?pt=129269666&ct=landingpage&mt=8";
 
 
-function WaitlistCta({ id }) {
+function WaitlistCta() {
   const { t } = useLanguage();
   return (
-    <>
-      <a
-        className="wl-cta"
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {t("hero.cta")}
-      </a>
-      <div className="wlnote">
-        {id === "hero" ? t("hero.note") : t("final.note")}
-      </div>
-    </>
+    <a
+      className="wl-cta"
+      href={APP_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {t("hero.cta")}
+    </a>
   );
 }
 
@@ -670,7 +665,7 @@ export default function App() {
               {t("final.title.1")} <em>{t("final.title.2")}</em>
             </h2>
             <div className="wl" style={{ marginTop: 34 }}>
-              <WaitlistCta id="final" />
+              <WaitlistCta />
             </div>
           </RevealWrap>
         </div>
