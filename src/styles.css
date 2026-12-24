@@ -462,7 +462,13 @@ section.faq::before,section.faq::after{display:none}
 .final .inner{position:relative;z-index:2}
 
 /* footer */
-footer.foot{display:flex;align-items:center;justify-content:space-between;padding:28px 40px;border-top:1px solid rgba(212,192,160,.12)}
+footer.foot{padding:0 40px;border-top:1px solid rgba(212,192,160,.12)}
+.foot-social{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 36px;padding:22px 0}
+.foot-social a{display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  font-family:'IBM Plex Sans',sans-serif;font-size:15px;color:var(--cream-dim);text-decoration:none;transition:color .2s}
+.foot-social a:hover{color:var(--gold)}
+.foot-social svg{flex:none}
+.foot-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0 28px;border-top:1px solid rgba(212,192,160,.08)}
 .foot-left{display:flex;align-items:center;gap:10px}
 .foot-copy{font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--cream-faint)}
 .foot-logo{border-radius:4px}
@@ -567,6 +573,8 @@ footer.foot{display:flex;align-items:center;justify-content:space-between;paddin
 
   .faq-q span:first-child{font-size:14.5px}
 
-  footer.foot{flex-direction:column;gap:16px;padding:24px 20px;align-items:flex-start}
+  footer.foot{padding:0 20px}
+  .foot-social{justify-content:flex-start;gap:0 24px;padding:14px 0}
+  .foot-bar{flex-direction:column;align-items:flex-start;gap:16px;padding:20px 0 24px}
   .foot-right{flex-wrap:wrap;gap:16px}
 }
