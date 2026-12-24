@@ -161,6 +161,7 @@ const dict = {
     "faq.a6": "Modern Standard Arabic (fusha), through stories from the classical tradition. Vowel marks (tashkeel) are included to help with pronunciation.",
 
     "footer.tag": "learn Arabic through stories",
+    "footer.social": "Follow Samara",
     "footer.support": "Support",
     "footer.privacy": "Privacy",
   },
@@ -293,6 +294,7 @@ const dict = {
     "faq.a6": "L'arabe standard moderne (fusha), a travers des histoires de la tradition classique. Les voyelles (tashkeel) sont incluses pour aider a la prononciation.",
 
     "footer.tag": "apprendre l'arabe par les histoires",
+    "footer.social": "Suivre Samara",
     "footer.support": "Support",
     "footer.privacy": "Confidentialité",
   },
@@ -371,6 +373,7 @@ const dict = {
     "final.title.2": "بالعربية.",
 
     "footer.tag": "تعلّم العربية عبر القصص",
+    "footer.social": "تابع سمرة",
     "footer.support": "الدعم",
     "footer.privacy": "الخصوصية",
   },
